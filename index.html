@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>Zain Realistic Tech HQ — مقر زين للتقنية والبرمجيات</title>
+  <meta name="description" content="مقر افتراضي واقعي ثلاثي الأبعاد لشركة زين للتقنية والبرمجيات">
+  <meta name="theme-color" content="#0E647D">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/zain-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Three.js محلي من مجلد js/vendor — لا يحتاج إنترنت ولا مفاتيح -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./js/vendor/three/build/three.module.js",
+      "three/addons/": "./js/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="zg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0E647D"/>
+        <stop offset="1" stop-color="#FF6065"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- شاشة الافتتاح -->
+  <div id="splash" role="button" aria-label="Enter">
+    <div class="splash-inner">
+      <svg class="splash-logo" viewBox="0 0 200 200" aria-hidden="true">
+        <polygon points="100,10 170.4,43.9 187.7,120 139,181.1 61,181.1 12.3,120 29.6,43.9" fill="url(#zg)"/>
+        <polygon class="draw" points="100,10 170.4,43.9 187.7,120 139,181.1 61,181.1 12.3,120 29.6,43.9" fill="none" stroke="#ffffff" stroke-width="3"/>
+        <text x="100" y="116" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="Segoe UI,Arial,sans-serif" letter-spacing="3">ZAIN</text>
+      </svg>
+      <div class="splash-title">ZAIN · Realistic Tech</div>
+      <div class="splash-sub" data-i18n="brand">زين للتقنية والبرمجيات</div>
+      <div class="progress"><span id="splashBar"></span></div>
+      <div class="splash-hint" data-i18n="splashHint">انقر للدخول</div>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header id="topbar">
+    <div class="brand">
+      <button id="logoBtn" class="logo-btn" aria-label="ZAIN">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <polygon points="100,10 170.4,43.9 187.7,120 139,181.1 61,181.1 12.3,120 29.6,43.9" fill="url(#zg)"/>
+          <polygon class="ring" points="100,10 170.4,43.9 187.7,120 139,181.1 61,181.1 12.3,120 29.6,43.9" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="3"/>
+          <text x="100" y="116" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="Segoe UI,Arial,sans-serif" letter-spacing="3">ZAIN</text>
+        </svg>
+      </button>
+      <div class="brand-text">
+        <b data-i18n="brand">زين للتقنية والبرمجيات</b>
+        <small>Zain Realistic Tech HQ</small>
+      </div>
+    </div>
+
+    <nav id="camBar" class="segmented" aria-label="camera">
+      <button data-cam="overview">المقر</button>
+      <button data-cam="lobby">الاستقبال</button>
+      <button data-cam="ceo">جناح المدير</button>
+      <button data-cam="hr">الموارد والمالية</button>
+      <button data-cam="ai">مختبر الذكاء</button>
+      <button data-cam="studio">صالة الهندسة</button>
+      <button data-cam="meeting">القاعة</button>
+    </nav>
+
+    <div class="actions">
+      <button id="sideToggle" class="icon-btn" aria-label="staff">☰</button>
+      <button id="qualityBtn" class="chip">⚙ <span>عالية</span></button>
+      <button id="themeBtn" class="chip">🌓 <span>تلقائي</span></button>
+      <button id="keyBtn" class="chip">🔑 <span>ذكاء حقيقي: معطّل</span></button>
+      <button id="langBtn" class="chip">English</button>
+      <div class="dropdown">
+        <button id="bellBtn" class="chip">🔔 <span id="bellCount" class="badge hidden">0</span></button>
+        <div id="bellPanel" class="panel hidden">
+          <div class="timer-row">
+            <input id="timerMin" type="number" min="0.1" step="0.5" value="5" aria-label="minutes">
+            <span data-i18n="minutes">دقيقة</span>
+            <button id="timerStart" class="chip accent" data-i18n="startTimer">ابدأ المؤقت</button>
+          </div>
+          <div id="timerDisplay" class="timer-display">00:00</div>
+          <h4 data-i18n="bell">الإشعارات والمؤقت</h4>
+          <ul id="notifList" class="notif-list"></ul>
+          <div id="adminPanel" class="admin-panel hidden">
+            <h4 data-i18n="adminTitle">لوحة الإدارة</h4>
+            <button id="adminReset" class="chip" data-i18n="adminReset">إعادة ضبط المهام</button>
+          </div>
+        </div>
+      </div>
+      <button id="installBtn" class="chip hidden">⬇ <span data-i18n="install">تثبيت التطبيق</span></button>
+      <button id="broadcastBtn" class="chip accent" data-i18n="broadcast">تعميم فكرة</button>
+      <button id="exportBtn" class="chip" data-i18n="export">توليد وتحميل الملفات</button>
+    </div>
+  </header>
+
+  <!-- دليل الفريق -->
+  <aside id="sidebar" class="sidebar">
+    <div class="side-head">
+      <h3 data-i18n="staff">الفريق</h3>
+      <small data-i18n="teamCount">عشرة موظفين في 4 أجنحة</small>
+      <input id="staffSearch" type="search" data-i18n-ph="search" placeholder="ابحث عن موظف...">
+    </div>
+    <div id="staffList" class="staff-list"></div>
+  </aside>
+
+  <!-- المشهد -->
+  <main id="stage">
+    <div id="sceneHost"></div>
+    <div id="hint" class="hint" data-i18n="hint">اسحب للتدوير • العجلة للتقريب • انقر موظفاً لفتح مكتبه</div>
+  </main>
+
+  <!-- لوحة الموظف -->
+  <aside id="drawer" class="drawer">
+    <div class="profile">
+      <div id="empAvatar" class="avatar big">--</div>
+      <div class="profile-text">
+        <h2 id="empName">—</h2>
+        <small id="empRole"></small>
+        <div id="empSuite" class="pill"></div>
+      </div>
+      <button id="closeDrawer" class="icon-btn" aria-label="close">✕</button>
+    </div>
+    <div id="empSpecialty" class="specialty"></div>
+    <div class="tabs">
+      <button class="active" data-tab="chat" data-i18n="tabChat">محادثة</button>
+      <button data-tab="output" data-i18n="tabOutput">المخرجات</button>
+      <button data-tab="tasks" data-i18n="tabTasks">المهام</button>
+    </div>
+
+    <section data-pane="chat" class="pane">
+      <div id="chatLog" class="chat-log"></div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" data-i18n-ph="chatPh" placeholder="اكتب رسالتك للموظف...">
+        <button id="micBtn" type="button" class="icon-btn" aria-label="voice">🎙</button>
+        <button type="submit" class="chip accent" data-i18n="send">إرسال</button>
+      </form>
+    </section>
+
+    <section data-pane="output" class="pane" hidden>
+      <div id="outputBox" class="output-box"></div>
+      <button id="copyOutput" class="chip accent" data-i18n="copy">نسخ</button>
+    </section>
+
+    <section data-pane="tasks" class="pane" hidden>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+  </aside>
+
+  <!-- شريط الاجتماعات -->
+  <section id="meetingBar" class="dock">
+    <div class="dock-row">
+      <select id="meetTarget" aria-label="meeting target"></select>
+      <input id="meetTopic" data-i18n-ph="meetTopic" placeholder="موضوع الاجتماع...">
+      <button id="micMeet" class="icon-btn" aria-label="voice">🎙</button>
+      <button id="startMeet" class="chip accent" data-i18n="startMeet">ابدأ الاجتماع</button>
+      <button id="copyMinutes" class="chip" data-i18n="copyMinutes">نسخ المحضر</button>
+    </div>
+    <div id="minutesBox" class="minutes-box"><p class="muted">—</p></div>
+  </section>
+
+  <!-- تعميم فكرة -->
+  <div id="broadcastModal" class="modal hidden">
+    <div class="modal-card">
+      <header class="modal-head">
+        <h3 data-i18n="ideaTitle">تعميم فكرة على الموظفين العشرة</h3>
+        <button id="closeBroadcast" class="chip" data-i18n="close">إغلاق</button>
+      </header>
+      <textarea id="ideaInput" rows="4" data-i18n-ph="ideaPh" placeholder="اكتب فكرة البرنامج أو التطبيق..."></textarea>
+      <button id="runBroadcast" class="chip accent" data-i18n="run">عمّم</button>
+      <ul id="broadcastOut" class="broadcast-out"></ul>
+    </div>
+  </div>
+
+  <!-- الدخول الإداري -->
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-card small">
+      <h3 id="adminPrompt">أدخل اسم حساب الإدارة</h3>
+      <input id="adminName" type="text" autocomplete="off">
+      <div class="modal-actions">
+        <button id="adminEnter" class="chip accent">دخول</button>
+        <button id="adminClose" class="chip">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مفتاح الذكاء الاصطناعي -->
+  <div id="keyModal" class="modal hidden">
+    <div class="modal-card small">
+      <h3 data-i18n="keyTitle">مفتاح الذكاء الاصطناعي (Anthropic)</h3>
+      <p class="muted" data-i18n="keyNote">المفتاح يُحفظ في متصفحك فقط ولا يُرفع لأي مكان غير Anthropic. الرد الحقيقي يستهلك توكنات حسب استخدامك. الحد اليومي 150 رسالة.</p>
+      <input id="keyInput" type="password" autocomplete="off" placeholder="sk-ant-...">
+      <p class="muted"><span data-i18n="keyUsage">استخدام اليوم</span>: <span id="keyUsage">0</span></p>
+      <div class="modal-actions">
+        <button id="keySave" class="chip accent" data-i18n="keySave">حفظ</button>
+        <button id="keyRemove" class="chip" data-i18n="keyRemove">حذف المفتاح</button>
+        <button id="keyClose" class="chip" data-i18n="close">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

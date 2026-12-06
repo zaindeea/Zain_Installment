@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>ZAIN — Zain Realistic Tech</title>
+  <defs>
+    <linearGradient id="zg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E647D"/>
+      <stop offset="1" stop-color="#FF6065"/>
+    </linearGradient>
+  </defs>
+  <!-- الهندسة: سبعة أضلاع منتظمة -->
+  <polygon points="100,10 170.4,43.9 187.7,120 139,181.1 61,181.1 12.3,120 29.6,43.9" fill="url(#zg)"/>
+  <polygon points="100,10 170.4,43.9 187.7,120 139,181.1 61,181.1 12.3,120 29.6,43.9" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3"/>
+  <text x="100" y="116" text-anchor="middle" font-size="34" font-weight="800" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" letter-spacing="3">ZAIN</text>
+</svg>

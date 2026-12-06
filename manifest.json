@@ -1,0 +1,21 @@
+{
+  "name": "Zain Realistic Tech HQ",
+  "short_name": "Zain HQ",
+  "description": "مقر زين للتقنية والبرمجيات — مقر افتراضي ثلاثي الأبعاد يعمل محلياً",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1420",
+  "theme_color": "#0E647D",
+  "icons": [
+    {
+      "src": "assets/zain-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
