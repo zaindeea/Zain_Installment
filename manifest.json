@@ -1,0 +1,18 @@
+{
+  "name": "نهج البلاغة التفاعلي",
+  "short_name": "نهج البلاغة",
+  "description": "نهج البلاغة كاملا مع شروحه وإعرابه، ومكتبة الإمام علي، ومكتب للباحث والخطيب",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0B4C5F",
+  "theme_color": "#0E647D",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
